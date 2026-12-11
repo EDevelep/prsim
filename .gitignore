@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+prism.db
+prism.db-shm
+prism.db-wal
+.DS_Store

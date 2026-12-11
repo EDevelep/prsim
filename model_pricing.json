@@ -1,0 +1,4 @@
+{
+  "fast": {"input_per_1m": 0.15, "output_per_1m": 0.60},
+  "smart": {"input_per_1m": 2.50, "output_per_1m": 10.00}
+}

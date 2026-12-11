@@ -1,0 +1,9 @@
+{
+  "aliases": {
+    "fast": {"primary":"mock-fast","fallbacks":["mock-smart"]},
+    "smart": {"primary":"mock-smart","fallbacks":["mock-fast"]}
+  },
+  "cache": {"similarity_threshold":0.76},
+  "retry": {"attempts":2,"base_delay_ms":25},
+  "provider_timeout_seconds":15
+}

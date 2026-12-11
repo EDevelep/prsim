@@ -1,0 +1,14 @@
+[
+  {"prompt":"Hi, can you say hello?","expected":"fast"},
+  {"prompt":"What is 2+2?","expected":"fast"},
+  {"prompt":"What is the capital of France?","expected":"fast"},
+  {"prompt":"Thanks for the quick help","expected":"fast"},
+  {"prompt":"Explain what a variable means","expected":"fast"},
+  {"prompt":"Prove that the square root of 2 is irrational","expected":"smart"},
+  {"prompt":"Debug this concurrency race and propose a correct locking strategy","expected":"smart"},
+  {"prompt":"Compare database architectures and analyze their consistency tradeoffs","expected":"smart"},
+  {"prompt":"Derive the time complexity of this algorithm step by step","expected":"smart"},
+  {"prompt":"Implement a robust retry system with exponential backoff and evaluate the failure modes","expected":"smart"},
+  {"prompt":"A short but difficult question: prove the Pythagorean theorem","expected":"smart"},
+  {"prompt":"The sleepy cat sat by the sunny window while birds sang outside and the warm breeze moved the curtains gently all afternoon","expected":"fast"}
+]
