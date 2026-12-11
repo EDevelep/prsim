@@ -16,9 +16,9 @@ Demo keys:
 
 | Key | Models | RPM | Monthly budget |
 |---|---|---:|---:|
-| `prism_demo_fast_01` | fast, auto | 60 | $5 |
+| `prism_demo_fast_01` | fast | 60 | $5 |
 | `prism_demo_pro_01` | fast, smart, auto | 120 | $20 |
-| `prism_demo_limited_01` | fast, auto | 2 | $0.000001 |
+| `prism_demo_limited_01` | fast | 2 | $0.000001 |
 
 ## API
 

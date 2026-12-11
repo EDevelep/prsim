@@ -85,7 +85,9 @@ def authorize(key, model):
     c=db(); c.execute('BEGIN IMMEDIATE'); row=c.execute('SELECT * FROM keys WHERE key=?',(key,)).fetchone()
     if not row: c.rollback(); c.close(); return None,'invalid_api_key',401,'Invalid or missing virtual key'
     allowed=json.loads(row['models'])
-    if model not in allowed and not (model=='auto' and ('fast' in allowed or 'smart' in allowed)):
+    if model=='auto' and not {'fast','smart'}.issubset(set(allowed)):
+        c.rollback(); c.close(); return None,'model_not_allowed',403,'Auto routing requires access to both fast and smart models'
+    if model not in allowed and model!='auto':
         c.rollback(); c.close(); return None,'model_not_allowed',403,'Model is not allowed for this key'
     month=datetime.now(timezone.utc).strftime('%Y-%m'); spent=c.execute("SELECT COALESCE(SUM(cost),0) FROM logs WHERE key=? AND substr(created,1,7)=?",(key,month)).fetchone()[0]
     if spent>=row['budget']:
@@ -105,7 +107,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(body)
     def do_GET(self):
         if self.path=='/health': return self.send_json(200,{'status':'ok'})
-        if self.path=='/v1/models': return self.send_json(200,{'object':'list','data':[{'id':x,'object':'model','owned_by':'prism'} for x in CONFIG['aliases']]})
+        if self.path=='/v1/models': return self.send_json(200,{'object':'list','data':[{'id':x,'object':'model','owned_by':'prism'} for x in [*CONFIG['aliases'],'auto']]})
         if self.path.startswith('/v1/usage') or self.path.startswith('/admin/api/usage'):
             c=db(); rows=c.execute('SELECT key,tenant,COUNT(*) requests,SUM(prompt_tokens) prompt_tokens,SUM(completion_tokens) completion_tokens,ROUND(SUM(cost),8) cost_usd,SUM(cache_hit) cache_hits,ROUND(AVG(latency_ms),2) avg_latency_ms FROM logs GROUP BY key,tenant').fetchall(); recent=c.execute('SELECT * FROM logs ORDER BY created DESC LIMIT 50').fetchall(); c.close()
             return self.send_json(200,{'by_key':[dict(r) for r in rows],'recent':[dict(r) for r in recent],'cache_hit_rate':sum(r['cache_hits'] or 0 for r in rows)/max(1,sum(r['requests'] for r in rows))})

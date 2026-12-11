@@ -1,5 +1,5 @@
 [
-  {"key":"prism_demo_fast_01","tenant":"airtribe-demo","name":"Demo Fast","models":["fast","auto"],"rpm":60,"monthly_budget_usd":5.0},
+  {"key":"prism_demo_fast_01","tenant":"airtribe-demo","name":"Demo Fast","models":["fast"],"rpm":60,"monthly_budget_usd":5.0},
   {"key":"prism_demo_pro_01","tenant":"airtribe-demo","name":"Demo Pro","models":["fast","smart","auto"],"rpm":120,"monthly_budget_usd":20.0},
-  {"key":"prism_demo_limited_01","tenant":"airtribe-limited","name":"Rate Limit Demo","models":["fast","auto"],"rpm":2,"monthly_budget_usd":0.000001}
+  {"key":"prism_demo_limited_01","tenant":"airtribe-limited","name":"Rate Limit Demo","models":["fast"],"rpm":2,"monthly_budget_usd":0.000001}
 ]

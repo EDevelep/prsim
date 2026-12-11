@@ -20,6 +20,8 @@ try:
     r=req('/v1/chat/completions',{'model':'auto','stream':True,'messages':[{'role':'user','content':'Prove the Pythagorean theorem'}]}); text=r.read().decode(); assert 'data: [DONE]' in text; print('PASS stream and DONE terminator')
     try: req('/v1/chat/completions',payload,'invalid')
     except urllib.error.HTTPError as e: assert e.code==401; print('PASS invalid key rejection')
+    try: req('/v1/chat/completions',{'model':'auto','messages':[{'role':'user','content':'Prove the Pythagorean theorem'}]},'prism_demo_fast_01')
+    except urllib.error.HTTPError as e: assert e.code==403; print('PASS auto model allowlist')
     assert json.load(req('/v1/usage'))['by_key']; print('PASS usage persistence')
 finally:
     p.terminate(); p.wait(timeout=5)
