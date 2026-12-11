@@ -159,6 +159,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError): pass
         self.close_connection=True
     def log_message(self,*args): pass
+        
 
 CONSOLE='''<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Prism Ops</title><style>
