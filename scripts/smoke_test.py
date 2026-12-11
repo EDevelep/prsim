@@ -14,6 +14,7 @@ try:
         try: req('/health'); break
         except Exception: time.sleep(.1)
     assert req('/health').status==200
+    assert b'Try a chat completion' in req('/').read(); print('PASS browser console playground')
     payload={'model':'fast','messages':[{'role':'user','content':'What is a prism?'}]}
     r=req('/v1/chat/completions',payload); body=json.load(r); assert body['choices'][0]['message']['content'] and r.headers['x-prism-provider']=='mock-fast'; print('PASS completion and provider headers')
     r=req('/v1/chat/completions',{'model':'fast','messages':[{'role':'user','content':'Please tell me, what is the prism?'}]}); assert r.headers['x-prismcache']=='HIT'; print('PASS paraphrased semantic cache')
